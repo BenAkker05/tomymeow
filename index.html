@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+<html>
+<title> For my Meow </title>
+
+<header>
+<link rel="stylesheet" href="styles.css">
+<script src="benj.js"></script>
+</header> 
+
+<body>
+<br>
+<br> 
+<br>
+<center><img src="heartmeow.gif" alt="A descriptive text for the image"></center>
+
+<body>
+
+ <center><h1>Will you be my Valentine?</h1></center>
+
+  <center><button id="yesBtn" onclick="goToYes()">Yes</button></center>
+ <center> <button id="noBtn" onclick="growNo()">No</button><center>
+
+  <script>
+    let size = 18;
+    let clicks = 0;
+
+    const messages = [
+      "Are you sure?",
+      "Like, really sure??",
+      "Cmonnn pleaasseeee",
+      "Last chancee!!",
+      "You might regret this...",
+    ];
+
+   function growNo() {
+      clicks++;
+      size += 8;
+
+      const noBtn = document.getElementById("noBtn");
+
+
+      if (clicks > messages.length) {
+        noBtn.remove();
+        return;
+      }
+
+      noBtn.style.fontSize = size + "px";
+      noBtn.style.padding =
+        (15 + clicks * 5) + "px " + (30 + clicks * 10) + "px";
+
+      noBtn.textContent = messages[clicks - 1];
+    }
+  </script>
+
+</body>
+</html>
